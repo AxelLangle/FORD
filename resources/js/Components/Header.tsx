@@ -11,24 +11,6 @@ import MapIcon from '@mui/icons-material/Map';
 import DriveEtaIcon from '@mui/icons-material/DriveEta';
 
 
-//Tailwind clases reusables
-
-export const NAV_LINK = "text-white text-base font-semibold hover:text-artra-lighter-blue transition-colors" as const;
-export const ICON_BUTTON = "p-2 flex items-center justify-center rounded-lg bg-white hover:bg-gray-100 transition-colors relative" as const;
-export const BADGE_COUNT = "absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center" as const;
-export const ICON_NAVY_24 = "w-6 h-6 text-artra-navy" as const;
-export const INLINE_ROW_TIGHT = "flex items-center gap-1 mt-0" as const;
-export const SMALL_WHITE_LABEL = "text-white text-[12px] font-semibold" as const;
-
-export const HeaderClasses = {
-    NAV_LINK,
-    ICON_BUTTON,
-    BADGE_COUNT,
-    ICON_NAVY_24,
-    INLINE_ROW_TIGHT,
-    SMALL_WHITE_LABEL,
-} as const;
-// (icons imported above)
 type Props = {
     title?: string;
     children?: React.ReactNode;
@@ -58,9 +40,9 @@ export default function Header({ title, children }: Props) {
             </div>
 
             {/*Parte blanca del Header */}
-            <div className="bg-white shadow-md">
+            <div className="bg-white shadow-md justify-center">
                 {/* CSS grid para dividir la parte blanca del header */}
-                <div className="w-full max-w-[90vw] mx-auto px-[1vw] py-[0.5vh]">
+                <div className="w-full max-w-[100vw] mx-auto px-[1vw] py-[0.5vh]">
                     {/* Top header */}
                     <div className="flex items-center justify-start mb-[0.5vh]">
                         {/* Logo boton en la parte superior izquierda */}
@@ -69,50 +51,52 @@ export default function Header({ title, children }: Props) {
                                 <img
                                     src={logoFord}
                                     alt="Ford logo"
-                                    className="h-[clamp(1rem,1.5vw,2rem)] w-auto object-contain"
+                                    className="h-[clamp(2rem,2vw,1rem)] w-auto object-contain"
                                 />
                             </Link>
-                            <span className="text-[clamp(0.65rem,0.75vw,1rem)] text-[#060357] whitespace-nowrap">
+                            <span className="text-[clamp(0.65rem,0.75vw,1rem)] text-[#060357] mt-[clamp(0.25rem,0.5vw,0.3rem)] whitespace-nowrap">
                                 GRANDES PROMOCIONES Y LAS MEJORES REFACCIONES
                             </span>
                         </div>
                     </div>
 
                     {/* Bottom header: left (hamburger + add), center (search), right (icons + user) */}
-                    <div className="flex items-center justify-between gap-[clamp(0.5rem,1vw,1.5rem)] min-h-[clamp(2.5rem,4vh,4rem)]">
+                    <div className="flex items-center justify-between gap-[1vw] min-h-[clamp(2.5rem,4vh,4rem)] m-[clamp(0.25rem,0.5vw,0.5rem)]">
                         {/* Left cluster */}
-                        <div className="flex items-center gap-[clamp(0.5rem,1vw,1rem)] flex-shrink-0">
-                            <IconoHamburger />
-                            <Link
+                        <div className="flex ml-[clamp(2rem,1vw,0.5rem)] items-center gap-[1vw] flex-shrink-0">
+                            <IconoHamburger/>
+                        </div>
+                        <div className="flex max-w-[20vw] max-h-[20vh] ml-[clamp(0.8rem,1vw,0.5rem)] items-center gap-[0.5vw] flex-shrink-0">
+                                                        <Link
                                 href="#"
                                 onClick={() => {
                                     console.info('Se agrego un vehiculo');
                                 }}
-                                className="inline-flex items-center px-[clamp(0.5rem,0.75vw,1rem)] py-[0.5vh] text-[clamp(0.7rem,0.85vw,1rem)] whitespace-nowrap"
+                                className="inline-flex items-center px-[5vw] py-[1vh] text-[clamp(0.75rem,0.85vw,1.1rem)] whitespace-nowrap"
                             >
-                                <DriveEtaIcon className="mr-[clamp(0.25rem,0.5vw,0.75rem)]" sx={{ color: '#060357', fontSize: 'clamp(1.1rem, 1.5vw, 1.75rem)' }} />
-                                Agregar Vehiculo
+                                <DriveEtaIcon className="mr-[0.5vw]" sx={{ color: '#060357', fontSize: 'clamp(2.1rem, 1.5vw, 2rem)' }} />
+                                <span className="flex-wrap text-[clamp(1.2rem,0.85vw,1.1rem)] py-[0.5vh]">Agregar Vehiculo</span>
                             </Link>
-                        </div>
+                        </div>    
 
                         {/* Center: search takes available space */}
-                        <div className="flex-1 min-w-0 max-w-[clamp(20rem,35vw,40rem)] mx-[clamp(0.5rem,1vw,1.5rem)]">
+                        <div className="flex-1 max-w-[45vw] mx-[1vw]">
                             <SearchBar />
                         </div>
 
                         {/* Right cluster: icons and user menu */}
-                        <div className="flex items-center gap-[clamp(0.5rem,0.75vw,1rem)] flex-shrink-0">
-                            <Link href="/favoritos" className={ICON_BUTTON}>
-                                <Heart className={ICON_NAVY_24} />
+                        <div className="flex items-center gap-[1vw] flex-shrink-0">
+                            <Link href="/favoritos" className="p-2 flex items-center justify-center rounded-lg bg-white hover:bg-gray-100 transition-colors relative">
+                                <Heart className="w-6 h-6 text-artra-navy" />
                                 {wishlistItems.length > 0 && (
-                                    <span className={BADGE_COUNT}>{wishlistItems.length}</span>
+                                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">{wishlistItems.length}</span>
                                 )}
                             </Link>
 
-                            <Link href="/carrito" className={ICON_BUTTON}>
-                                <ShoppingCart className={ICON_NAVY_24} />
+                            <Link href="/carrito" className="p-2 flex items-center justify-center rounded-lg bg-white hover:bg-gray-100 transition-colors relative">
+                                <ShoppingCart className="w-6 h-6 text-artra-navy"/>
                                 {cartItems.length > 0 && (
-                                    <span className={BADGE_COUNT}>{cartItems.length}</span>
+                                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">{cartItems.length}</span>
                                 )}
                             </Link>
 
