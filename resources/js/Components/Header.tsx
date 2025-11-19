@@ -66,16 +66,24 @@ export default function Header({ title, children }: Props) {
                         <div className="flex ml-[clamp(2rem,1vw,0.5rem)] items-center gap-[1vw] flex-shrink-0">
                             <IconoHamburger/>
                         </div>
-                        <div className="flex max-w-[20vw] max-h-[20vh] ml-[clamp(0.8rem,1vw,0.5rem)] items-center gap-[0.5vw] flex-shrink-0">
-                                                        <Link
+                        <div className="flex ml-[clamp(0.8rem,1vw,0.5rem)] items-center flex-shrink-0">
+                            <Link
                                 href="#"
                                 onClick={() => {
                                     console.info('Se agrego un vehiculo');
                                 }}
-                                className="inline-flex items-center px-[5vw] py-[1vh] text-[clamp(0.75rem,0.85vw,1.1rem)] whitespace-nowrap"
+                                className="inline-flex items-center gap-[clamp(0.2rem,0.5vw,0.8rem)] px-[clamp(0.3rem,0.8vw,1.2rem)] py-[clamp(0.3rem,0.8vh,1rem)] hover:bg-gray-50 rounded-lg transition-colors"
                             >
-                                <DriveEtaIcon className="mr-[0.5vw]" sx={{ color: '#060357', fontSize: 'clamp(2.1rem, 1.5vw, 2rem)' }} />
-                                <span className="flex-wrap text-[clamp(1.2rem,0.85vw,1.1rem)] py-[0.5vh]">Agregar Vehiculo</span>
+                                <DriveEtaIcon 
+                                    className="flex-shrink-0" 
+                                    sx={{ 
+                                        color: '#060357', 
+                                        fontSize: 'clamp(1.5rem, 2.2vw, 2.8rem)' 
+                                    }} 
+                                />
+                                <span className="vehicle-btn-text text-[#060357] text-[clamp(1rem,0.95vw,1.1rem)] font-medium leading-tight max-w-[9vw] break-words hyphens-auto xl:max-w-none xl:whitespace-nowrap">
+                                    Agregar Vehiculo
+                                </span>
                             </Link>
                         </div>    
 
