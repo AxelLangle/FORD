@@ -1,4 +1,5 @@
 import React from 'react';
+import logoUrl from '../../assets/images/logoFord.jpg';
 
 const Error404: React.FC = () => {
     
@@ -7,23 +8,28 @@ const Error404: React.FC = () => {
         
         <div style={styles.body}> 
             <div className="header" style={styles.header}>
-                
-                <img src="resources/assets/images/logoFord.jpg" style={styles.logoFord} />
-               
-            </div>
+            <div style={styles.body}> 
+                <div className="header" style={styles.header}>
+                    <img 
+                        src={logoUrl} // ¡Usar la variable de importación!
+                        alt="Ford Logo" 
+                        className="logo-ford" 
+                        style={styles.logoFord}
+                    />  
+                </div>
 
-            <div className="content" style={styles.content}>
-                <h1 style={styles.h1}>¡ERROR 404!</h1>
-                <p style={styles.p}>
-                    Página no encontrada<br/>
-                    Lo sentimos, la página que buscas no existe o ha sido movida. Por favor, verifica la URL o regresa a la página principal.
-                </p>
-                
-                <a href="/" className="btn-home" style={styles.btnHome}>
-                    Volver a la página principal
-                </a>
+                <div className="content" style={styles.content}>
+                    <h1 style={styles.h1}>¡ERROR 404!</h1>
+                    <p style={styles.p}>
+                        Página no encontrada<br/>
+                        Lo sentimos, la página que buscas no existe o ha sido movida. Por favor, verifica la URL o regresa a la página principal.
+                    </p>
+                    
+                    <a href="/" className="btn-home" style={styles.btnHome}>
+                        Volver a la página principal
+                    </a>
+                </div>
             </div>
-        </div>
     );
 }
 
@@ -57,7 +63,7 @@ const styles = {
     } as React.CSSProperties,
 
     logoFord: {
-        height: '40px', 
+        height: '50px', 
         marginRight: '15px',
     } as React.CSSProperties,
 
