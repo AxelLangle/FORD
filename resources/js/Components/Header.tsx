@@ -78,7 +78,7 @@ export default function Header({ title, children }: Props) {
                                     className="flex-shrink-0" 
                                     sx={{ 
                                         color: '#060357', 
-                                        fontSize: 'clamp(1.5rem, 2.2vw, 2rem)' 
+                                        fontSize: 'clamp(1.5rem, 2.2vw, 2.1rem)' 
                                     }} 
                                 />
                                 <span className="vehicle-btn-text text-[#060357] text-[clamp(1rem,0.95vw,1.1rem)] font-medium leading-tight max-w-[9vw] break-words hyphens-auto xl:max-w-none xl:whitespace-nowrap">
