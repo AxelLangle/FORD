@@ -90,7 +90,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
           <div
             data-layer="Rectangle 6"
             data-node-id="884-556"
-            className="Rectangle6 w-full h-10 absolute inset-0 opacity-60 bg-[#f5f0f0] rounded-[15px] border border-black"
+            className="Rectangle6 w-full h-10 absolute inset-0 opacity-60 bg-white rounded-[15px] border border-black"
           />
           <div className="relative h-10 flex items-center px-4 cursor-pointer" onClick={() => toggleDropdown('year')}>
             <div
@@ -127,7 +127,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {years.map((year) => (
                 <div
                   key={year}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
+                  className="px-4 py-2 hover:bg-gray-100 rounded-[15px] cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('year', year)}
                 >
                   {year}
@@ -179,7 +179,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {brands.map((brand) => (
                 <div
                   key={brand}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
+                  className="px-4 py-2 hover:bg-gray-100 rounded-[15px] cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('brand', brand)}
                 >
                   {brand}
@@ -231,7 +231,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {models.map((model) => (
                 <div
                   key={model}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
+                  className="px-4 py-2 hover:bg-gray-100 rounded-[15px] cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('model', model)}
                 >
                   {model}
@@ -283,7 +283,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {versions.map((version) => (
                 <div
                   key={version}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
+                  className="px-4 py-2 hover:bg-gray-100 rounded-[15px] cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('version', version)}
                 >
                   {version}
