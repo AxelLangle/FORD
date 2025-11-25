@@ -47,6 +47,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
 
   return (
     <div
+      id="vehicle-filter"
       data-layer="Filtro vehiculos"
       data-node-id="884-535"
       className="FiltroVehiculos w-full bg-[#f0f0f0] rounded-[15px] max-w-[1233px] mx-auto relative py-8 px-4"

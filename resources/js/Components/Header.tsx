@@ -68,9 +68,13 @@ export default function Header({ title, children }: Props) {
                         </div>
                         <div className="flex ml-[clamp(0.8rem,1vw,0.5rem)] items-center flex-shrink-0">
                             <Link
-                                href="#"
-                                onClick={() => {
-                                    console.info('Se agrego un vehiculo');
+                                href="#vehicle-filter"
+                                onClick={(e) => {
+                                    const vehicleFilter = document.getElementById('vehicle-filter');
+                                    if (vehicleFilter) {
+                                        e.preventDefault();
+                                        vehicleFilter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    }
                                 }}
                                 className="inline-flex items-center gap-[clamp(0.2rem,0.5vw,0.8rem)] px-[clamp(0.3rem,0.8vw,1.2rem)] py-[clamp(0.3rem,0.8vh,1rem)] hover:bg-gray-50 rounded-lg transition-colors"
                             >
