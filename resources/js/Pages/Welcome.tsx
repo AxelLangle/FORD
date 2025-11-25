@@ -25,6 +25,7 @@ export default function Welcome() {
             <div className="min-h-screen bg-gray-50 py-12">
                 <VehicleFilter onSearch={handleSearch} />
             </div>
+            
         </BaseLayout>
 
     );
