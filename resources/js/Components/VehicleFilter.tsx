@@ -49,7 +49,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
     <div
       data-layer="Filtro vehiculos"
       data-node-id="884-535"
-      className="FiltroVehiculos w-full max-w-[1233px] mx-auto relative py-8 px-4"
+      className="FiltroVehiculos w-full bg-[#f0f0f0] rounded-[15px] max-w-[1233px] mx-auto relative py-8 px-4"
     >
       {/* Background */}
       <div
@@ -68,11 +68,11 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
       {/* Title and Subtitle */}
       <div className="mb-8 mt-2">
         <h2
-          data-layer="Encuentra la refacción Correcta"
+          data-layer="Encuentra la refacción correcta"
           data-node-id="884-557"
-          className="EncuentraLaRefacciNCorrecta text-center text-black text-[clamp(1rem,1.2vw,1.25rem)] font-semibold capitalize mb-2"
+          className="EncuentraLaRefacciNCorrecta text-center text-black text-[clamp(1rem,1.2vw,1.25rem)] font-semibold mb-2"
         >
-          Encuentra la refacción Correcta
+          Encuentra la refacción correcta
         </h2>
         <p
           data-layer="Selecciona tu vehículo paso a paso o busca directamente tu refacción"
@@ -101,7 +101,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona el año"
                 data-node-id="884-554"
-                className="SeleccionaElAO text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
+                className="SeleccionaElAO text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
               >
                 {filters.year || 'Selecciona el año'}
               </div>
@@ -142,7 +142,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
           <div
             data-layer="Rectangle 7"
             data-node-id="884-548"
-            className="Rectangle7 w-full h-10 absolute inset-0 opacity-60 bg-[#f5f0f0] rounded-[15px] border border-black"
+            className="Rectangle7 w-full h-10 absolute inset-0 opacity-60 bg-white rounded-[15px] border border-black"
           />
           <div className="relative h-10 flex items-center px-4 cursor-pointer" onClick={() => toggleDropdown('brand')}>
             <div
@@ -153,7 +153,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona la marca"
                 data-node-id="884-550"
-                className="SeleccionaLaMarca text-[#999999]/60 text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
+                className="SeleccionaLaMarca text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
               >
                 {filters.brand || 'Selecciona la marca'}
               </div>
@@ -194,7 +194,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
           <div
             data-layer="Rectangle 8"
             data-node-id="884-543"
-            className="Rectangle8 w-full h-10 absolute inset-0 opacity-60 bg-[#f5f0f0] rounded-[15px] border border-black"
+            className="Rectangle8 w-full h-10 absolute inset-0 opacity-60 bg-white rounded-[15px] border border-black"
           />
           <div className="relative h-10 flex items-center px-4 cursor-pointer" onClick={() => toggleDropdown('model')}>
             <div
@@ -205,7 +205,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona el modelo"
                 data-node-id="884-545"
-                className="SeleccionaElModelo text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
+                className="SeleccionaElModelo text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
               >
                 {filters.model || 'Selecciona el modelo'}
               </div>
@@ -246,7 +246,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
           <div
             data-layer="Rectangle 9"
             data-node-id="884-538"
-            className="Rectangle9 w-full h-10 absolute inset-0 opacity-60 bg-[#f5f0f0] rounded-[15px] border border-black"
+            className="Rectangle9 w-full h-10 absolute inset-0 opacity-60 bg-white rounded-[15px] border border-black"
           />
           <div className="relative h-10 flex items-center px-4 cursor-pointer" onClick={() => toggleDropdown('version')}>
             <div
@@ -257,7 +257,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona la version"
                 data-node-id="884-540"
-                className="SeleccionaLaVersion text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
+                className="SeleccionaLaVersion text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
               >
                 {filters.version || 'Selecciona la version'}
               </div>
