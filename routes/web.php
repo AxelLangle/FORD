@@ -24,4 +24,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/aviso-de-privacidad', function () {
+    return Inertia::render('aviso'); 
+})->name('legal.aviso');
+
+Route::get('/envios-y-devoluciones', function () {
+    return Inertia::render('envios'); 
+})->name('legal.envios');
+
+Route::get('/terminos-y-condiciones', function () {
+    return Inertia::render('terminos'); 
+})->name('legal.terminos');
+
 require __DIR__.'/auth.php';
