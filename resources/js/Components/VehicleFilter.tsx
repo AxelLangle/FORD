@@ -70,14 +70,14 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
         <h2
           data-layer="Encuentra la refacción Correcta"
           data-node-id="884-557"
-          className="EncuentraLaRefacciNCorrecta text-center text-black text-lg font-semibold font-['Inter'] capitalize mb-2"
+          className="EncuentraLaRefacciNCorrecta text-center text-black text-[clamp(1rem,1.2vw,1.25rem)] font-semibold capitalize mb-2"
         >
           Encuentra la refacción Correcta
         </h2>
         <p
           data-layer="Selecciona tu vehículo paso a paso o busca directamente tu refacción"
           data-node-id="884-558"
-          className="SeleccionaTuVehCuloPasoAPasoOBuscaDirectamenteTuRefacciN text-center text-black text-[15px] font-bold font-['Inter']"
+          className="SeleccionaTuVehCuloPasoAPasoOBuscaDirectamenteTuRefacciN text-center text-black text-[clamp(0.85rem,0.95vw,1rem)] font-bold"
         >
           Selecciona tu vehículo paso a paso o busca directamente tu refacción
         </p>
@@ -101,7 +101,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona el año"
                 data-node-id="884-554"
-                className="SeleccionaElAO text-[#999999] text-base font-thin font-['Inter'] capitalize"
+                className="SeleccionaElAO text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
               >
                 {filters.year || 'Selecciona el año'}
               </div>
@@ -127,7 +127,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {years.map((year) => (
                 <div
                   key={year}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-base font-thin font-['Inter']"
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('year', year)}
                 >
                   {year}
@@ -138,7 +138,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
         </div>
 
         {/* Brand Filter */}
-        <div data-layer="Frame 15" data-node-id="884-547" className="Frame15 relative w-full md:w-[267px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]">
+        <div data-layer="Frame 15" data-node-id="884-547" className="Frame15 relative w-full md:w-[267px] ">
           <div
             data-layer="Rectangle 7"
             data-node-id="884-548"
@@ -153,7 +153,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona la marca"
                 data-node-id="884-550"
-                className="SeleccionaLaMarca text-[#999999]/60 text-base font-thin font-['Inter'] capitalize"
+                className="SeleccionaLaMarca text-[#999999]/60 text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
               >
                 {filters.brand || 'Selecciona la marca'}
               </div>
@@ -179,7 +179,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {brands.map((brand) => (
                 <div
                   key={brand}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-base font-thin font-['Inter']"
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('brand', brand)}
                 >
                   {brand}
@@ -205,7 +205,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona el modelo"
                 data-node-id="884-545"
-                className="SeleccionaElModelo text-[#999999] text-base font-thin font-['Inter'] capitalize"
+                className="SeleccionaElModelo text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
               >
                 {filters.model || 'Selecciona el modelo'}
               </div>
@@ -231,7 +231,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {models.map((model) => (
                 <div
                   key={model}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-base font-thin font-['Inter']"
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('model', model)}
                 >
                   {model}
@@ -257,7 +257,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Selecciona la version"
                 data-node-id="884-540"
-                className="SeleccionaLaVersion text-[#999999] text-base font-thin font-['Inter'] capitalize"
+                className="SeleccionaLaVersion text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal capitalize"
               >
                 {filters.version || 'Selecciona la version'}
               </div>
@@ -283,7 +283,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               {versions.map((version) => (
                 <div
                   key={version}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-base font-thin font-['Inter']"
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-[#999999] text-[clamp(0.85rem,0.95vw,1rem)] font-normal"
                   onClick={() => handleFilterChange('version', version)}
                 >
                   {version}
@@ -311,7 +311,7 @@ export default function VehicleFilter({ onSearch }: VehicleFilterProps) {
               <div
                 data-layer="Buscar"
                 data-node-id="884-563"
-                className="Buscar text-center text-[#f7f9fc] text-[15px] font-bold font-['Inter']"
+                className="Buscar text-center text-[#f7f9fc] text-[clamp(0.85rem,0.95vw,1rem)] font-bold"
               >
                 Buscar
               </div>
