@@ -17,10 +17,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('rol', ['cliente', 'admin'])->default('cliente'); // Campo 'rol' añadido
             $table->rememberToken();
             $table->timestamps();
+
+            // Las columnas de Cashier se añadirán con la migración 2025_11_26_181154_create_customer_columns.php
         });
 
+        
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
