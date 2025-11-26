@@ -30,6 +30,11 @@ Route::get('/checkout', function () {
     return Inertia::render('Checkout');
 })->name('checkout');
 
+// Página del panel de administrador
+Route::get('/admin', function () {
+    return Inertia::render('Admin/Home_Admin');
+})->middleware(['auth'])->name('admin.home');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -45,7 +45,19 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return array_merge(parent::share($request), [
-            // ... (otras props que ya estés compartiendo, como auth) ...
+            // Compartir el usuario autenticado para que Inertia/React lo vea.
+            'auth' => function () use ($request) {
+                $user = $request->user();
+
+                if (! $user) {
+                    return ['user' => null];
+                }
+
+                // Compartir sólo campos seguros que necesites en el cliente
+                return [
+                    'user' => $user->only('id', 'name', 'email'),
+                ];
+            },
 
             // 🚀 NUEVA CONFIGURACIÓN DE ERRORES:
             // Esta función verifica si Laravel devolvió un error (403, 404, 500, etc.)
