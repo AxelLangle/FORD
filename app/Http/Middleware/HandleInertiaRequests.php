@@ -71,11 +71,27 @@ class HandleInertiaRequests extends Middleware
 
     protected function resolveComponent(string $component, array $props)
     {
-        if (in_array($props['status'] ?? null, [401, 403, 404, 419, 429, 500, 503])) {
-            return 'ErrorPage'; 
+     // Priorizar 'status' si lo envía un controlador, si no usar la prop global 'errorStatus'
+        $rawStatus = null;
+
+        if (array_key_exists('status', $props)) {
+            $rawStatus = $props['status'];
+        } elseif (array_key_exists('errorStatus', $props)) {
+            $rawStatus = $props['errorStatus'];
         }
 
-        return $component; 
+        // Normalizar a entero sólo si es numérico
+        $status = null;
+        if (is_numeric($rawStatus)) {
+            $status = (int) $rawStatus;
+        }
+
+        // Mostrar la página de error sólo para códigos HTTP de error conocidos
+        if (in_array($status, [401, 403, 404, 419, 429, 500, 503], true)) {
+            return 'ErrorPage';
+        }
+
+        return $component;
     }
 
 }

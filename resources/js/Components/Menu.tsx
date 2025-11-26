@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from '@inertiajs/react';
 
 // IMPORTANTE: Aquí ponemos el nombre real de tu archivo
 import './Hamburger.css'; 
@@ -34,10 +35,21 @@ export const Menu: React.FC = () => {
       {/* MENÚ LATERAL */}
       <nav className={`mobile-menu ${isOpen ? 'open' : ''}`}>
         <ul className="menu-links">
-          <li><a href="#inicio" onClick={closeMenu}>Inicio</a></li>
-          <li><a href="#nosotros" onClick={closeMenu}>Sobre Nosotros</a></li>
-          <li><a href="#servicios" onClick={closeMenu}>Servicios</a></li>
-          <li><a href="#contacto" onClick={closeMenu}>Contacto</a></li>
+          <li>
+            <Link href="/" onClick={closeMenu} className="block">Inicio</Link>
+          </li>
+          <li>
+            <Link href="/categoria/todos" onClick={closeMenu} className="block">Todo</Link>
+          </li>
+          <li>
+            <Link href="/terminos-y-condiciones" onClick={closeMenu} className="block">Términos y Condiciones</Link>
+          </li>
+          <li>
+            <Link href="/aviso-de-privacidad" onClick={closeMenu} className="block">Aviso</Link>
+          </li>
+          <li>
+            <Link href="/envios-y-devoluciones" onClick={closeMenu} className="block">Envíos y Devoluciones</Link>
+          </li>
         </ul>
       </nav>
 

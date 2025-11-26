@@ -19,6 +19,9 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Rutas de categorías (ej: /categoria/todos)
+Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('categoria.show');
+
 Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
@@ -42,3 +45,21 @@ Route::fallback(function () {
 
 
 require __DIR__.'/auth.php';
+
+// Página de selección de producto (Inertia page)
+Route::get('/seleccion_de_producto', function () {
+    return Inertia::render('Seleccion_de_producto');
+})->name('seleccion.de.producto');
+
+// Páginas legales y estáticas usadas por el menú
+Route::get('/terminos-y-condiciones', function () {
+    return Inertia::render('terminos');
+})->name('terminos');
+
+Route::get('/aviso-de-privacidad', function () {
+    return Inertia::render('aviso');
+})->name('aviso');
+
+Route::get('/envios-y-devoluciones', function () {
+    return Inertia::render('envios');
+})->name('envios');
