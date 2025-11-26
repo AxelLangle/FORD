@@ -1,14 +1,16 @@
 import React from 'react';
+import { Head } from '@inertiajs/react';
+import BaseLayout from '@/Layouts/BaseLayout';
 
 const AvisoPrivacidad: React.FC = () => {
-    
     return (
-        <body className="body" style={styles.body}>
-            <div className="container" style={styles.container}>
-                
-                <h1 style={styles.h1}>
-                    Aviso y Política de Privacidad - Ford Zapata Pachuca
-                </h1>
+        <BaseLayout>
+            <Head title="Aviso de Privacidad" />
+            <div style={styles.body}>
+                <div style={styles.container}>
+                    <h1 style={styles.h1}>
+                        Aviso y Política de Privacidad - Ford Zapata Pachuca
+                    </h1>
 
                 <p style={styles.p}>
                     Fecha de última actualización: [Fecha]
@@ -55,8 +57,9 @@ const AvisoPrivacidad: React.FC = () => {
                 </h3>
                 <p style={styles.p}> Al proporcionar sus datos personales de forma voluntaria a través de nuestro sitio web, se entenderá que usted otorga su consentimiento para que sean tratados de conformidad con los términos de la presente política de privacidad.</p>
                 
+                </div>
             </div>
-        </body>
+        </BaseLayout>
     );
 }
 
