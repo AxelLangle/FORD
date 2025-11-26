@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -35,5 +36,8 @@ Route::get('/envios-y-devoluciones', function () {
 Route::get('/terminos-y-condiciones', function () {
     return Inertia::render('terminos'); 
 })->name('legal.terminos');
+
+Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('category');
+
 
 require __DIR__.'/auth.php';
