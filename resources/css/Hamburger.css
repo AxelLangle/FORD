@@ -1,25 +1,188 @@
-.hamburger {
- cursor: pointer;
- width: 30px;
- height: 20px;
- display: flex;
- flex-direction: column;
- justify-content: space-between;
-}
-.bar {
- height: 4px;
- background-color: #060357;
- transition: all 0.3s ease;
-} 
+/* --- ARCHIVO: Hamburger.css --- */
 
+/* 1. HEADER */
+.navbar-header {
+  background-color: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #060357;
+}
+
+/* 2. BOTÓN HAMBURGUESA */
+.hamburger {
+  cursor: pointer;
+  width: 34px;
+  height: 26px;
+  position: relative;
+  /* Centramos internamente usando absolute bars */
+  z-index: 9999;
+  margin-right: 8px; /* pequeño espaciado desde la derecha */
+  display: inline-block;
+}
+
+/* Variante para el botón dentro del header: barras más gruesas, redondeadas y con espacio
+   Se usa cuando el menú está cerrado (`.hamburger.header`) */
+.hamburger.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 4px 4px;
+  margin-right: 8px;
+  background: transparent;
+  box-sizing: content-box;
+}
+
+.hamburger.header .bar {
+  position: static; /* anulamos absolute */
+  width: 100%;
+  height: 4px;
+  background-color: #060357;
+  border-radius: 999px;
+  margin: 2px 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #060357;
+  transition: transform 0.28s ease, opacity 0.2s ease, top 0.28s ease, width 0.28s ease;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+/* Posición inicial de las tres barras */
+.bar:nth-child(1) {
+  top: 6px;
+}
+.bar:nth-child(2) {
+  top: calc(50% - 2px);
+}
+.bar:nth-child(3) {
+  bottom: 6px;
+}
+
+/* Estados cuando el menú está abierto: formamos la X centrada */
 .hamburger.open .bar:nth-child(1) {
- transform: rotate(45deg) translateY(10px);
- width: 35px;
+  top: calc(50% - 2px);
+  transform: rotate(45deg);
+  width: 100%;
 }
 .hamburger.open .bar:nth-child(2) {
- opacity: 0;
+  opacity: 0;
+  transform: none;
 }
 .hamburger.open .bar:nth-child(3) {
- transform: rotate(-45deg) translateY(-12px);
- width: 35px;
+  top: calc(50% - 2px);
+  transform: rotate(-45deg);
+  width: 100%;
+}
+
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: -100vw; 
+  width: 280px;
+  height: 100vh;
+  
+  background-color: #ffffff !important; 
+  
+  padding-top: 80px;
+  transition: left 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  
+  z-index: 9998; 
+  
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  
+  visibility: hidden; 
+}
+
+.mobile-menu.open {
+  left: 0 !important; 
+  visibility: visible;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px; 
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10002; 
+  display: inline-block;
+}
+
+.close-btn:before,
+.close-btn:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 4px;
+  background: #060357;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+.close-btn:before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.close-btn:after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+
+.menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-links li a {
+  display: block;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  color: #060357;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(6, 3, 87, 0.1);
+  transition: background 0.2s;
+}
+
+.menu-links li a:hover {
+  background-color: rgba(6, 3, 87, 0.05);
+}
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9000;
 }
