@@ -25,9 +25,11 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::fallback(function () {
-    return Inertia::render('404')
-        ->toResponse(request())
-        ->setStatusCode(404);
-});
+    return Inertia::render('ErrorPage', [
+        'errorCode' => 404, 
+    ])
+    ->toResponse(request())->setStatusCode(404); 
+})->name('404');
+
 
 require __DIR__.'/auth.php';
