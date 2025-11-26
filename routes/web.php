@@ -33,19 +33,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/aviso-de-privacidad', function () {
-    return Inertia::render('aviso'); 
-})->name('legal.aviso');
-
-Route::get('/envios-y-devoluciones', function () {
-    return Inertia::render('envios'); 
-})->name('legal.envios');
-
-Route::get('/terminos-y-condiciones', function () {
-    return Inertia::render('terminos'); 
-})->name('legal.terminos');
-
-Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('category');
+Route::fallback(function () {
+    return Inertia::render('ErrorPage', [
+        'errorCode' => 404, 
+    ])
+    ->toResponse(request())->setStatusCode(404); 
+})->name('404');
 
 
 require __DIR__.'/auth.php';
