@@ -20,7 +20,7 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/carrito', function () {
-    return Inertia::render('Cart');
+    return Inertia::render('Carrito');
 })->name('cart');
 
 Route::get('/checkout', function () {
