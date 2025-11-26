@@ -1,7 +1,7 @@
 import { ArrowLeft, Trash2, Plus, Minus } from "lucide-react";
 import { Link } from "react-router-dom";
-import Layout from "@/components/Layout";
-import { useCart } from "@/contexts/CartContext";
+import Layout from "@/Components/Layouts/BaseLayout";
+import { useCart } from "@/Contexts/CartContext";
 
 export default function Cart() {
   const { items, removeFromCart, updateQuantity, total } = useCart();
