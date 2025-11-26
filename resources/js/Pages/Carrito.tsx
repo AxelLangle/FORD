@@ -87,7 +87,7 @@ export default function Cart() {
                     {items.map((item) => (
                       <div
                         key={item.id}
-                        className="bg-white rounded-2xl border border-[#060357] p-4 relative shadow-md hover:shadow-lg transition-shadow"
+                        className="bg-white rounded-2xl border border-[#060357] p-[clamp(1rem,2vw,1.5rem)] relative shadow-md hover:shadow-lg transition-shadow"
                       >
                         <div className="flex gap-4">
                           {/* Product Image */}
