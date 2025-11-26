@@ -31,5 +31,10 @@ Route::fallback(function () {
     ->toResponse(request())->setStatusCode(404); 
 })->name('404');
 
+Route::get('/contactanos', function () {
+    return Inertia::render('Contactanos'); 
+})->name('contactanos');
+
+
 
 require __DIR__.'/auth.php';
