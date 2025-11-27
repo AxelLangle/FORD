@@ -48,14 +48,13 @@ class ProductController extends Controller
     {
         // 1. Validación de datos
         $validated = $request->validate([
+            'sku' => 'required|string|max:50|unique:productos,sku',
             'nombre' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
             'precio' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'categoria_id' => 'required|exists:categorias,categoria_id',
             'imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Validación de imagen
-            'video_url' => 'nullable|url|max:255',
-            'featured' => 'boolean',
             // 'compatibilidad' => 'array', // Se asume que estos campos se manejarán después
             // 'atributos' => 'array',
         ]);
@@ -72,14 +71,14 @@ class ProductController extends Controller
         // 3. Creación del Producto
         // Nota: Se asume que el modelo Product existe y tiene los campos fillable
         $product = Product::create([
+            'sku' => $validated['sku'],
             'nombre' => $validated['nombre'],
             'descripcion' => $validated['descripcion'],
             'precio' => $validated['precio'],
             'stock' => $validated['stock'],
             'categoria_id' => $validated['categoria_id'],
             'imagen_url' => $imagePath, // Guardamos el path relativo
-            'video_url' => $validated['video_url'],
-            'featured' => $validated['featured'] ?? false,
+            // 'featured' removido: no existe en la tabla
             // Los campos 'sku' y 'marca_producto' se pueden generar o añadir aquí
         ]);
 

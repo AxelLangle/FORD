@@ -35,8 +35,6 @@ class Product extends Model
         'stock',
         'categoria_id',
         'imagen_url',
-        'video_url',
-        'featured',
         'sku',
         'marca_producto',
     ];
@@ -49,7 +47,6 @@ class Product extends Model
     protected $casts = [
         'precio' => 'decimal:2',
         'stock' => 'integer',
-        'featured' => 'boolean',
     ];
 
     /**

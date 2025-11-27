@@ -15,20 +15,20 @@ interface ProductCreateModalProps {
 
 export default function ProductCreateModal({ categories, onClose, onCreated }: ProductCreateModalProps) {
     const { data, setData, post, processing, errors, reset } = useForm({
+        sku: '',
         nombre: '',
         descripcion: '',
         precio: 0,
         stock: 0,
         categoria_id: '',
         imagen: null as File | null,
-        video_url: '',
-        featured: false,
         compatibilidad: [] as { vehiculo_id: number }[],
         atributos: [] as { atributo_id: number; valor: string }[],
     });
 
     const [isDragging, setIsDragging] = useState(false);
     const dropRef = useRef<HTMLDivElement | null>(null);
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -46,6 +46,12 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files ? e.target.files[0] : null;
         setData('imagen', file);
+        if (file) {
+            const url = URL.createObjectURL(file);
+            setPreviewUrl(url);
+        } else {
+            setPreviewUrl(null);
+        }
     };
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -53,7 +59,11 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
         e.stopPropagation();
         setIsDragging(false);
         const file = e.dataTransfer.files && e.dataTransfer.files[0] ? e.dataTransfer.files[0] : null;
-        if (file) setData('imagen', file);
+        if (file) {
+            setData('imagen', file);
+            const url = URL.createObjectURL(file);
+            setPreviewUrl(url);
+        }
     };
 
     const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -77,9 +87,9 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
             <div className="fixed inset-0 bg-black/10 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative bg-white w-full max-w-4xl rounded-2xl shadow-xl border border-gray-200">
+            <div className="relative bg-white w-full max-w-4xl rounded-2xl shadow-xl border border-gray-200 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between p-4 border-b">
                     <h2 className="font-semibold text-xl text-gray-800">Crear Nuevo Producto</h2>
                     <button onClick={onClose} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" aria-label="Cerrar">
@@ -88,6 +98,18 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
                 </div>
                 <div className="p-6">
                     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6">
+                        <div>
+                            <label htmlFor="sku" className="block text-sm font-medium text-gray-700">No. de parte (SKU)</label>
+                            <input
+                                id="sku"
+                                type="text"
+                                value={data.sku}
+                                onChange={(e) => setData('sku', e.target.value)}
+                                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                required
+                            />
+                            {errors.sku && <p className="text-sm text-red-600 mt-1">{errors.sku}</p>}
+                        </div>
                         <div>
                             <label htmlFor="nombre" className="block text-sm font-medium text-gray-700">Nombre</label>
                             <input
@@ -155,16 +177,6 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
                                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                             />
                             {errors.descripcion && <p className="text-sm text-red-600 mt-1">{errors.descripcion}</p>}
-                            <div className="mt-3 flex items-center">
-                                <input
-                                    id="featured"
-                                    type="checkbox"
-                                    checked={data.featured}
-                                    onChange={(e) => setData('featured', e.target.checked)}
-                                    className="h-4 w-4 text-indigo-600 border-gray-300 rounded"
-                                />
-                                <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">Producto Destacado</label>
-                            </div>
                         </div>
 
                         <div>
@@ -184,6 +196,27 @@ export default function ProductCreateModal({ categories, onClose, onCreated }: P
                                 {data.imagen && <div className="mt-3 text-xs text-gray-700">Archivo: {(data.imagen as File).name}</div>}
                             </div>
                             {errors.imagen && <p className="text-sm text-red-600 mt-1">{errors.imagen}</p>}
+                            {previewUrl && (
+                                <div className="mt-4 flex flex-col items-center">
+                                    <p className="text-sm text-gray-600 mb-2">Vista previa:</p>
+                                    <div className="relative">
+                                        <img src={previewUrl} alt="Vista previa" className="max-h-60 rounded-md border object-contain" />
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setData('imagen', null);
+                                                setPreviewUrl(null);
+                                                const input = document.getElementById('imagen') as HTMLInputElement | null;
+                                                if (input) input.value = '';
+                                            }}
+                                            className="absolute -top-2 -right-2 bg-white border rounded-full p-1 shadow hover:bg-gray-100"
+                                            aria-label="Eliminar imagen"
+                                        >
+                                            <X className="w-4 h-4 text-gray-700" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         <div className="border-t border-gray-200 pt-4">

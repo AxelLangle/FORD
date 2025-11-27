@@ -36,6 +36,19 @@ export default function Home_Admin({ auth, categories }: HomeAdminProps) {
         }
     }, [toastMessage]);
 
+    // Bloquear scroll del body cuando el modal está abierto
+    useEffect(() => {
+        const originalOverflow = document.body.style.overflow;
+        if (showCreate) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = originalOverflow || '';
+        }
+        return () => {
+            document.body.style.overflow = originalOverflow || '';
+        };
+    }, [showCreate]);
+
     return (
         <div className="flex bg-gray-50 min-h-screen">
             <Sidebar />
