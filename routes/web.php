@@ -19,6 +19,9 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Rutas de categorías (ej: /categoria/todos)
+Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('categoria.show');
+
 Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
@@ -27,25 +30,46 @@ Route::get('/checkout', function () {
     return Inertia::render('Checkout');
 })->name('checkout');
 
+// Página del panel de administrador
+Route::get('/admin', function () {
+    return Inertia::render('Admin/Home_Admin');
+})->middleware(['auth'])->name('admin.home');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/aviso-de-privacidad', function () {
-    return Inertia::render('aviso'); 
-})->name('legal.aviso');
+Route::fallback(function () {
+    return Inertia::render('ErrorPage', [
+        'errorCode' => 404, 
+    ])
+    ->toResponse(request())->setStatusCode(404); 
+})->name('404');
 
-Route::get('/envios-y-devoluciones', function () {
-    return Inertia::render('envios'); 
-})->name('legal.envios');
+Route::get('/contactanos', function () {
+    return Inertia::render('Contactanos'); 
+})->name('contactanos');
 
-Route::get('/terminos-y-condiciones', function () {
-    return Inertia::render('terminos'); 
-})->name('legal.terminos');
-
-Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('category');
 
 
 require __DIR__.'/auth.php';
+
+// Página de selección de producto (Inertia page)
+Route::get('/seleccion_de_producto', function () {
+    return Inertia::render('Seleccion_de_producto');
+})->name('seleccion.de.producto');
+
+// Páginas legales y estáticas usadas por el menú
+Route::get('/terminos-y-condiciones', function () {
+    return Inertia::render('terminos');
+})->name('terminos');
+
+Route::get('/aviso-de-privacidad', function () {
+    return Inertia::render('aviso');
+})->name('aviso');
+
+Route::get('/envios-y-devoluciones', function () {
+    return Inertia::render('envios');
+})->name('envios');

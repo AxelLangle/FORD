@@ -1,14 +1,16 @@
 import React from 'react';
+import { Head } from '@inertiajs/react';
+import BaseLayout from '@/Layouts/BaseLayout';
 
 const EnviosDevoluciones: React.FC = () => {
-    
     return (
-        <body className="body" style={styles.body}>
-            <div className="container" style={styles.container}>
-                
-                <h1 style={styles.h1}>
-                    Política de Envíos
-                </h1>
+        <BaseLayout>
+            <Head title="Envíos y Devoluciones" />
+            <div style={styles.body}>
+                <div style={styles.container}>
+                    <h1 style={styles.h1}>
+                        Política de Envíos
+                    </h1>
 
                 <h3 style={styles.h3}> 
                     1. Cobertura de Envío
@@ -110,8 +112,9 @@ const EnviosDevoluciones: React.FC = () => {
                     Ford Zapata Pachuca, nuestro compromiso es tu total satisfacción para asegurar un proceso claro, rápido y justo.
                 </p> 
 
+                </div>
             </div>
-        </body>
+        </BaseLayout>
     );
 }
 

@@ -27,13 +27,83 @@ class HandleInertiaRequests extends Middleware
      *
      * @return array<string, mixed>
      */
+    // public function share(Request $request): array
+    // {
+    //     return [
+    //         ...parent::share($request),
+    //         'auth' => [
+    //             'user' => $request->user(),
+    //         ],
+    //     ];
+    // }
+    /**
+     * Define the props that are shared to all Inertia requests.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
     public function share(Request $request): array
     {
-        return [
-            ...parent::share($request),
-            'auth' => [
-                'user' => $request->user(),
-            ],
-        ];
+        return array_merge(parent::share($request), [
+            // Compartir el usuario autenticado para que Inertia/React lo vea.
+            'auth' => function () use ($request) {
+                $user = $request->user();
+
+                if (! $user) {
+                    return ['user' => null];
+                }
+
+                // Compartir sólo campos seguros que necesites en el cliente
+                return [
+                    'user' => $user->only('id', 'name', 'email'),
+                ];
+            },
+
+            // 🚀 NUEVA CONFIGURACIÓN DE ERRORES:
+            // Esta función verifica si Laravel devolvió un error (403, 404, 500, etc.)
+            // y lo comparte como una prop global llamada 'errorStatus'.
+            'errorStatus' => function () {
+                return session()->get('status')
+                    ? session()->get('status')
+                    : (session()->has('errors') || session()->has('error')
+                        ? 500 // Error genérico si hay errores de validación, etc.
+                        : null);
+            },
+        ]);
     }
+
+    /**
+     * Determines the component that should be rendered for the given page.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  string  $component
+     * @param  array  $props
+     * @return string|\Inertia\Response
+     */
+
+    protected function resolveComponent(string $component, array $props)
+    {
+     // Priorizar 'status' si lo envía un controlador, si no usar la prop global 'errorStatus'
+        $rawStatus = null;
+
+        if (array_key_exists('status', $props)) {
+            $rawStatus = $props['status'];
+        } elseif (array_key_exists('errorStatus', $props)) {
+            $rawStatus = $props['errorStatus'];
+        }
+
+        // Normalizar a entero sólo si es numérico
+        $status = null;
+        if (is_numeric($rawStatus)) {
+            $status = (int) $rawStatus;
+        }
+
+        // Mostrar la página de error sólo para códigos HTTP de error conocidos
+        if (in_array($status, [401, 403, 404, 419, 429, 500, 503], true)) {
+            return 'ErrorPage';
+        }
+
+        return $component;
+    }
+
 }

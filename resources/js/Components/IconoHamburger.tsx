@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from '@inertiajs/react';
 import "../../css/Hamburger.css";
 
 export default function IconoHamburger() {
@@ -36,24 +37,34 @@ export default function IconoHamburger() {
         )}
         <ul className="menu-links">
           <li>
-            <a href="#inicio" onClick={close}>
+            <Link href="/" onClick={close}>
               Inicio
+            </Link>
+          </li>
+          <li>
+            <a href="/categoria/todos" onClick={close}>
+              Todo
             </a>
           </li>
           <li>
-            <a href="#nosotros" onClick={close}>
-              Sobre Nosotros
-            </a>
-          </li>
-          <li>
-            <a href="#servicios" onClick={close}>
-              Servicios
-            </a>
+            <Link href="/aviso-de-privacidad" onClick={close}>
+              Aviso
+            </Link>
           </li>
           <li>
             <a href="#contacto" onClick={close}>
               Contacto
             </a>
+          </li>
+          <li>
+            <Link href="/envios-y-devoluciones" onClick={close}>
+              Envíos y Devoluciones
+            </Link>
+          </li>
+          <li>
+            <Link href="/terminos-y-condiciones" onClick={close}>
+              Términos y Condiciones
+            </Link>
           </li>
         </ul>
       </nav>
