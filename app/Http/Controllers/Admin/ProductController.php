@@ -57,6 +57,20 @@ class ProductController extends Controller
             'imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Validación de imagen
             // 'compatibilidad' => 'array', // Se asume que estos campos se manejarán después
             // 'atributos' => 'array',
+        ], [
+            'sku.required' => 'El No. de parte (SKU) es obligatorio.',
+            'sku.unique' => 'El No. de parte (SKU) ya está registrado.',
+            'sku.max' => 'El No. de parte (SKU) no debe exceder 50 caracteres.',
+            'nombre.required' => 'El nombre del producto es obligatorio.',
+            'precio.required' => 'El precio es obligatorio.',
+            'precio.numeric' => 'El precio debe ser un número.',
+            'stock.required' => 'El stock es obligatorio.',
+            'stock.integer' => 'El stock debe ser un número entero.',
+            'categoria_id.required' => 'La categoría es obligatoria.',
+            'categoria_id.exists' => 'La categoría seleccionada no es válida.',
+            'imagen.image' => 'La imagen debe ser un archivo de imagen válido.',
+            'imagen.mimes' => 'La imagen debe ser de tipo jpeg, png, jpg, gif o svg.',
+            'imagen.max' => 'La imagen no debe superar los 2 MB.',
         ]);
 
         $imagePath = null;
@@ -86,6 +100,7 @@ class ProductController extends Controller
         // if (isset($validated['compatibilidad'])) { ... }
         // if (isset($validated['atributos'])) { ... }
 
-        return redirect()->route('admin.products.index')->with('success', 'Producto creado exitosamente. Imagen guardada en el disco: ' . config('filesystems.default'));
+        // Volver a la misma página para permitir que el frontend muestre el mensaje en el modal
+        return back()->with('success', 'Producto creado exitosamente. Imagen guardada en el disco: ' . config('filesystems.default'));
     }
 }
