@@ -1,4 +1,5 @@
 import React from 'react';
+import { router, usePage } from '@inertiajs/react';
 import menuIcon from '../../assets/images/menu.png';
 import logoFord from '../../assets/images/logoFord.jpg';
 import inventoryIcon from '../../assets/images/Inventario.png';
@@ -8,6 +9,11 @@ import reportesIcon from '../../assets/images/Reportes.png';
 import configuracionIcon from '../../assets/images/Configuracion.png';
 import cerrarIcon from '../../assets/images/Cerrar Sesion.png';
 
+interface User {
+    name: string;
+    email: string;
+}
+
 const MenuItem = ({ children, href = '#' }: { children: React.ReactNode; href?: string }) => (
     <a href={href} className="flex items-center gap-3 px-4 py-3 rounded-md hover:bg-gray-100">
         {children}
@@ -15,13 +21,23 @@ const MenuItem = ({ children, href = '#' }: { children: React.ReactNode; href?: 
 );
 
 export default function Sidebar() {
+    const page = usePage();
+    const auth = (page.props as any).auth;
+    const user = auth?.user as User | undefined;
+
+    const handleLogout = () => {
+        if (confirm('¿Estas seguro de que deseas cerrar sesión?')) {
+            router.post('/logout');
+        }
+    };
+
     return (
         <aside className="w-64 bg-white border-r h-screen sticky top-0">
             <div className="p-6 flex flex-col h-full">
                 <div className="flex flex-col items-center gap-2 mb-6">
                     <img src={logoFord} alt="Ford Zapata" className="w-full h-auto object-contain" />
                     <div>
-                        <div className="text-sm text-gray-600 text-center">¡Bienvenido Axel!</div>
+                        <div className="text-sm text-gray-600 text-center">¡Bienvenido {user?.name || 'Administrador'}!</div>
                     </div>
                 </div>
 
@@ -53,10 +69,13 @@ export default function Sidebar() {
                 </nav>
 
                 <div className="mt-6">
-                    <a href="#" className="flex items-center gap-3 px-4 py-3 rounded-md hover:bg-gray-100">
+                    <button
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-3 px-4 py-3 rounded-md hover:bg-gray-100 text-left"
+                    >
                         <img src={cerrarIcon} alt="cerrar sesion" className="w-6 h-6 object-contain" />
                         <span>Cerrar Sesión</span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </aside>

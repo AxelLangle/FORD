@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from '@inertiajs/react';
 import Badge from './Badge';
 
 type Order = {
@@ -15,7 +16,12 @@ export default function RecentOrdersTable({ orders }: { orders: Order[] }) {
         <div className="bg-white rounded-lg shadow-sm p-4">
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold">Pedidos Recientes</h2>
-                <button className="bg-blue-700 text-white px-4 py-2 rounded">+ Nuevo Producto</button>
+                <Link 
+                    href={route('admin.products.create')} 
+                    className="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors"
+                >
+                    + Nuevo Producto
+                </Link>
             </div>
 
             <div className="overflow-x-auto">
