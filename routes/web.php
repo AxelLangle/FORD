@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
 use App\Http\Controllers\Admin\ProductController; // 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -49,10 +50,12 @@ Route::get('/checkout', function () {
 // Rutas de Administración protegidas por el middleware 'admin'
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
+        $categories = Category::all(['categoria_id','nombre']);
         return Inertia::render('Admin/Home_Admin', [
             'auth' => [
                 'user' => Auth::user(),
             ],
+            'categories' => $categories,
         ]);
     })->name('home');
 
