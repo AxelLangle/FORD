@@ -50,13 +50,15 @@ class CreateAdminUser extends Command
             return Command::FAILURE;
         }
 
-        $user = User::create([
-            'name' => $name,
-            'email' => $email,
-            'password' => Hash::make($password),
-            'rol' => 'admin',
-            'email_verified_at' => now(),
-        ]);
+        $user = new User();
+        $user->name = $name;
+        $user->email = $email;
+        $user->password = Hash::make($password);
+        $user->rol = 'admin'; // Asignación directa
+        $user->email_verified_at = now();
+        $user->save();
+
+        $user->refresh();
 
         $this->info("Usuario Administrador creado exitosamente:");
         $this->table(
@@ -68,6 +70,7 @@ class CreateAdminUser extends Command
                 ['Rol', $user->rol],
             ]
         );
+    
 
         return Command::SUCCESS;
     }
