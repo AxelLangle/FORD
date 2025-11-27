@@ -7,7 +7,7 @@ interface User {
 }
 
 export default function AdminHeader({ title = 'Menú de Administrador' }: { title?: string }) {
-    const { auth } = usePage().props as { auth: { user: User } };
+    const { auth } = usePage().props as { auth?: { user: User } };
     const user = auth?.user;
     
     const handleLogout = () => {
