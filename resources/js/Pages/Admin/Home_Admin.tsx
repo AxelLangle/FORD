@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Sidebar from '@/Components_Admin/Sidebar';
 import AdminHeader from '@/Components_Admin/AdminHeader';
 import StatsCard from '@/Components_Admin/StatsCard';
@@ -27,6 +27,14 @@ export default function Home_Admin({ auth, categories }: HomeAdminProps) {
     ];
 
     const [showCreate, setShowCreate] = useState(false);
+    const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (toastMessage) {
+            const t = setTimeout(() => setToastMessage(null), 4000);
+            return () => clearTimeout(t);
+        }
+    }, [toastMessage]);
 
     return (
         <div className="flex bg-gray-50 min-h-screen">
@@ -47,7 +55,16 @@ export default function Home_Admin({ auth, categories }: HomeAdminProps) {
                 </section>
             </main>
             {showCreate && (
-                <ProductCreateModal categories={categories} onClose={() => setShowCreate(false)} />
+                <ProductCreateModal
+                    categories={categories}
+                    onClose={() => setShowCreate(false)}
+                    onCreated={(name) => setToastMessage(`Producto "${name}" creado correctamente`)}
+                />
+            )}
+            {toastMessage && (
+                <div className="fixed bottom-4 right-4 z-50 bg-green-600 text-white px-4 py-3 rounded shadow-lg">
+                    {toastMessage}
+                </div>
             )}
         </div>
     );

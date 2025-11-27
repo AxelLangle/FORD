@@ -10,9 +10,10 @@ interface Category {
 interface ProductCreateModalProps {
     categories: Category[];
     onClose: () => void;
+    onCreated?: (productName: string) => void;
 }
 
-export default function ProductCreateModal({ categories, onClose }: ProductCreateModalProps) {
+export default function ProductCreateModal({ categories, onClose, onCreated }: ProductCreateModalProps) {
     const { data, setData, post, processing, errors, reset } = useForm({
         nombre: '',
         descripcion: '',
@@ -34,8 +35,10 @@ export default function ProductCreateModal({ categories, onClose }: ProductCreat
         post(route('admin.products.store'), {
             forceFormData: true,
             onSuccess: () => {
+                const createdName = data.nombre;
                 reset();
                 onClose();
+                if (onCreated) onCreated(createdName);
             },
         });
     };
@@ -96,6 +99,22 @@ export default function ProductCreateModal({ categories, onClose }: ProductCreat
                                 required
                             />
                             {errors.nombre && <p className="text-sm text-red-600 mt-1">{errors.nombre}</p>}
+                        </div>
+                        <div>
+                            <label htmlFor="categoria_id" className="block text-sm font-medium text-gray-700">Categoría</label>
+                            <select
+                                id="categoria_id"
+                                value={data.categoria_id}
+                                onChange={(e) => setData('categoria_id', e.target.value)}
+                                className="mt-1 block w-full rounded-md border-gray-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                                required
+                            >
+                                <option value="">Selecciona una categoría</option>
+                                {categories.map(c => (
+                                    <option key={c.categoria_id} value={c.categoria_id}>{c.nombre}</option>
+                                ))}
+                            </select>
+                            {errors.categoria_id && <p className="text-sm text-red-600 mt-1">{errors.categoria_id}</p>}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
