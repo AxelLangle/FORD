@@ -101,7 +101,7 @@ export default function Cart() {
                           </div>
 
                           {/* Product Info */}
-                          <div className="flex-1">
+                          <div className="flex-1 pr-12">
                             <h3 className="text-lg font-bold text-[#060357] mb-1 line-clamp-2">
                               {item.name}
                             </h3>
