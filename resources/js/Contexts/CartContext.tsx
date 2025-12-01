@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 interface CartItem {
   id: string;
@@ -21,6 +21,30 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+
+  // Cargar carrito desde localStorage al iniciar
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("cart.items");
+      if (raw) {
+        const parsed = JSON.parse(raw) as CartItem[];
+        if (Array.isArray(parsed)) {
+          setItems(parsed);
+        }
+      }
+    } catch (_) {
+      // ignore
+    }
+  }, []);
+
+  // Persistir carrito en localStorage cuando cambie
+  useEffect(() => {
+    try {
+      localStorage.setItem("cart.items", JSON.stringify(items));
+    } catch (_) {
+      // ignore
+    }
+  }, [items]);
 
   const addToCart = (product: Omit<CartItem, "quantity">) => {
     setItems((prevItems) => {
@@ -54,6 +78,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = () => {
     setItems([]);
+    try {
+      localStorage.removeItem("cart.items");
+    } catch (_) {
+      // ignore
+    }
   };
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);

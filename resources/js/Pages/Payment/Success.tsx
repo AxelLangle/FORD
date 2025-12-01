@@ -1,7 +1,16 @@
 import BaseLayout from '@/Layouts/BaseLayout';
 import { Head, Link } from '@inertiajs/react';
+import { useEffect } from 'react';
+import { useCart } from '@/Contexts/CartContext';
 
 export default function Success() {
+  const { clearCart } = useCart();
+
+  // Al completar el pago, vaciar el carrito explícitamente
+  useEffect(() => {
+    clearCart();
+  }, [clearCart]);
+
   return (
     <BaseLayout>
       <Head title="Pago exitoso" />
