@@ -3,15 +3,32 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
+use App\Http\Controllers\Admin\ProductController; // 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
+    $user = Auth::user();
+
+    if ($user && ($user->rol ?? null) === 'admin') {
+        // Si es admin autenticado, mostrar directamente el panel admin
+        return Inertia::render('Admin/Home_Admin', [
+            'auth' => [
+                'user' => $user,
+            ],
+        ]);
+    }
+
+    // Página pública (welcome) para invitados y usuarios no-admin
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
+        // Pasar cualquier flash de error (p.ej. desde middleware admin)
+        'error' => session('error'),
     ]);
 });
 
@@ -30,10 +47,22 @@ Route::get('/checkout', function () {
     return Inertia::render('Checkout');
 })->name('checkout');
 
-// Página del panel de administrador
-Route::get('/admin', function () {
-    return Inertia::render('Admin/Home_Admin');
-})->middleware(['auth'])->name('admin.home');
+// Rutas de Administración protegidas por el middleware 'admin'
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        $categories = Category::all(['categoria_id','nombre']);
+        return Inertia::render('Admin/Home_Admin', [
+            'auth' => [
+                'user' => Auth::user(),
+            ],
+            'categories' => $categories,
+        ]);
+    })->name('home');
+
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
