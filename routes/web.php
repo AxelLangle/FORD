@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Http\Controllers\Admin\ProductController; // 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\StripeWebhookController;
 
 Route::get('/', function () {
     $user = Auth::user();
@@ -36,6 +38,17 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+
+Route::middleware('auth')->group(function () {
+    Route::post('/pagar', [PaymentController::class, 'checkout'])->name('payment.create');
+    Route::get('/pago-exitoso', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/pago-cancelado', [PaymentController::class, 'cancel'])->name('payment.cancel');
+    // Checkout (Stripe Checkout hosted)
+    Route::get('/checkout', [PaymentController::class, 'checkout'])->name('checkout');
+});
+// Webhook de Stripe (no requiere auth; Stripe firma las peticiones)
+Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
+
 // Rutas de categorías (ej: /categoria/todos)
 Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('categoria.show');
 
@@ -43,9 +56,7 @@ Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
 
-Route::get('/checkout', function () {
-    return Inertia::render('Checkout');
-})->name('checkout');
+// (El flujo de Stripe usa /pago-exitoso y /pago-cancelado bajo auth)
 
 // Rutas de Administración protegidas por el middleware 'admin'
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
