@@ -23,6 +23,9 @@ class PaymentController extends Controller
             $amountCents = 50000; // $500.00 MXN por defecto
         }
 
+        // Validar límite superior para evitar montos excesivos
+        $maxAllowedCents = 1000000; // $10,000.00 MXN como máximo permitido
+        $amountCents = min($amountCents, $maxAllowedCents);
         $description = $request->string('description')->toString() ?: 'Orden de Repuestos';
 
         $user = $request->user();
