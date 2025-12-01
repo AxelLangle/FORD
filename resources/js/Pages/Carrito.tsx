@@ -25,6 +25,7 @@ export default function Cart() {
   // Calcular descuento (ejemplo: 10% si hay código)
   const discountAmount = discountApplied ? total * 0.1 : 0;
   const finalTotal = total - discountAmount;
+  // La elección del método de pago ocurrirá dentro de Stripe Checkout
 
   return (
     <BaseLayout>
@@ -206,7 +207,9 @@ export default function Cart() {
                     </div>
                   </div>
 
-                  {/* Discount Code Input */}
+                  {/* Método de pago: se elige en Stripe Checkout */}
+
+                  {/* Discount Code */} 
                   <div className="mb-6">
                     <div className="flex gap-2">
                       <input
@@ -234,12 +237,12 @@ export default function Cart() {
                   </div>
 
                   {/* Checkout Button */}
-                  <Link
-                    href="/checkout"
+                  <a
+                    href={`/checkout?amount_cents=${Math.max(0, Math.round(finalTotal * 100))}&description=${encodeURIComponent('Orden del carrito')}`}
                     className="w-full h-10 bg-[#060357] hover:bg-[#0a0449] transition-colors rounded-lg text-white font-bold flex items-center justify-center"
                   >
                     Proceder al pago
-                  </Link>
+                  </a>
 
                   {/* Continue Shopping */}
                   <Link
