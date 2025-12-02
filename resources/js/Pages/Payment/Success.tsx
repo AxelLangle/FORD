@@ -9,7 +9,8 @@ export default function Success() {
   // Al completar el pago, vaciar el carrito explícitamente
   useEffect(() => {
     clearCart();
-  }, [clearCart]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <BaseLayout>

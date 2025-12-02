@@ -12,22 +12,42 @@ class PaymentController extends Controller
     {
         // La moneda por defecto (MXN) se configura globalmente en config/cashier.php
 
-        // Monto: aceptar amount_cents o amount (MXN) del cliente; fallback 500.00
-        $amountCents = null;
-        if ($request->filled('amount_cents')) {
-            $amountCents = max(0, (int) $request->input('amount_cents'));
-        } elseif ($request->filled('amount')) {
-            $amountCents = max(0, (int) round(((float) $request->input('amount')) * 100));
-        } else {
+        // Calcular el monto del carrito en servidor: no confiar en el cliente
+        $user = $request->user();
+        $amountCents = 0;
+        // 1) Preferir total calculado en servidor si existe
+        if ($user && method_exists($user, 'cartTotalCents')) {
+            $amountCents = (int) max(0, (int) $user->cartTotalCents());
+        }
+        // 2) Si no hay cálculo en servidor aún, calcular desde los items enviados (POST)
+        if ($amountCents <= 0) {
+            $items = $request->input('items');
+            if (is_string($items)) {
+                $decoded = json_decode($items, true);
+                if (json_last_error() === JSON_ERROR_NONE) {
+                    $items = $decoded;
+                }
+            }
+            if (is_array($items)) {
+                $sum = 0;
+                foreach ($items as $it) {
+                    $price = isset($it['price']) ? (float) $it['price'] : 0.0;
+                    $qty = isset($it['quantity']) ? (int) $it['quantity'] : 0;
+                    if ($price > 0 && $qty > 0) {
+                        $sum += (int) round($price * 100) * $qty; // convertir a centavos y multiplicar cantidad
+                    }
+                }
+                if ($sum > 0) {
+                    $amountCents = $sum;
+                }
+            }
+        }
+        // Fallback seguro si aún no existe la lógica de carrito en servidor
+        if ($amountCents <= 0) {
             $amountCents = 50000; // $500.00 MXN por defecto
         }
-
-        // Validar límite superior para evitar montos excesivos
-        $maxAllowedCents = 1000000; // $10,000.00 MXN como máximo permitido
-        $amountCents = min($amountCents, $maxAllowedCents);
-        $description = $request->string('description')->toString() ?: 'Orden de Repuestos';
-
-        $user = $request->user();
+        $description = 'Orden del carrito';
+        
 
         // Asegurar que el cliente exista en Stripe (y reparar stripe_id inválido si es necesario)
         try {

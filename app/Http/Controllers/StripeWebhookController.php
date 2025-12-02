@@ -14,14 +14,12 @@ class StripeWebhookController extends Controller
         $sigHeader = $request->header('Stripe-Signature');
         $secret = config('services.stripe.webhook_secret');
 
+        if (!$secret) {
+            return response('Webhook secret not configured', 401);
+        }
+
         try {
-            if ($secret) {
-                \Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
-                $event = \Stripe\Webhook::constructEvent($payload, $sigHeader, $secret);
-            } else {
-                // Si no hay secreto, aceptar (solo desarrollo). No recomendado en producción.
-                $event = json_decode($payload, true);
-            }
+            $event = \Stripe\Webhook::constructEvent($payload, $sigHeader, $secret);
         } catch (\UnexpectedValueException $e) {
             return response('Invalid payload', 400);
         } catch (\Stripe\Exception\SignatureVerificationException $e) {
