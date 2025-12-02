@@ -2,28 +2,27 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\ServiceProvider;
 
-class AuthServiceProvider extends ServiceProvider
+class AppServiceProvider extends ServiceProvider
 {
     /**
-     * The model to policy mappings for the application.
-     *
-     * @var array<class-string, class-string>
+     * Register any application services.
      */
-    protected $policies = [
+    public function register(): void
+    {
         //
-    ];
+    }
 
     /**
-     * Register any authentication / authorization services.
+     * Bootstrap any application services.
      */
     public function boot(): void
     {
-        // Definición del Gate para la gestión de usuarios (crear/editar/promover)
-        Gate::define('manage-users', function ($user) {
-            return $user->rol === 'admin';
-        });
+        // Configurar la API key de Stripe una vez, desde configuración
+        $secret = config('stripe.secret');
+        if ($secret) {
+            \Stripe\Stripe::setApiKey($secret);
+        }
     }
 }
