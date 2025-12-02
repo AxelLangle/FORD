@@ -40,11 +40,11 @@ Route::get('/dashboard', function () {
 
 
 Route::middleware('auth')->group(function () {
-    Route::post('/pagar', [PaymentController::class, 'checkout'])->name('payment.create');
     Route::get('/pago-exitoso', [PaymentController::class, 'success'])->name('payment.success');
     Route::get('/pago-cancelado', [PaymentController::class, 'cancel'])->name('payment.cancel');
     // Checkout (Stripe Checkout hosted)
     Route::get('/checkout', [PaymentController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout.post');
 });
 // Webhook de Stripe (no requiere auth; Stripe firma las peticiones)
 Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
@@ -56,9 +56,12 @@ Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
 
-Route::get('/favoritos', function () {
-    return Inertia::render('Favoritos');
-})->name('favoritos');
+// Favoritos (lista de wishlist) protegido por auth
+Route::middleware('auth')->group(function () {
+    Route::get('/favoritos', function () {
+        return Inertia::render('Favoritos');
+    })->name('favoritos');
+});
 
 // (El flujo de Stripe usa /pago-exitoso y /pago-cancelado bajo auth)
 

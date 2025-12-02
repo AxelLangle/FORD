@@ -21,6 +21,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [didLoad, setDidLoad] = useState(false);
 
   // Cargar carrito desde localStorage al iniciar
   useEffect(() => {
@@ -35,16 +36,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch (_) {
       // ignore
     }
+    setDidLoad(true);
   }, []);
 
   // Persistir carrito en localStorage cuando cambie
   useEffect(() => {
+    if (!didLoad) return;
     try {
       localStorage.setItem("cart.items", JSON.stringify(items));
     } catch (_) {
       // ignore
     }
-  }, [items]);
+  }, [didLoad, items]);
 
   const addToCart = (product: Omit<CartItem, "quantity">) => {
     setItems((prevItems) => {
