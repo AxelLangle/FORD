@@ -10,8 +10,7 @@ class PaymentController extends Controller
 {
     public function checkout(Request $request)
     {
-        // Forzar siempre MXN (moneda de la tienda) independientemente de lo enviado
-        config(['cashier.currency' => 'mxn']);
+        // La moneda por defecto (MXN) se configura globalmente en config/cashier.php
 
         // Monto: aceptar amount_cents o amount (MXN) del cliente; fallback 500.00
         $amountCents = null;
@@ -45,7 +44,7 @@ class PaymentController extends Controller
         $methodTypes = ['card'];
 
         // OXXO sólo funciona con MXN y debe estar habilitado en Dashboard
-        if (filter_var(env('STRIPE_ENABLE_OXXO', true), FILTER_VALIDATE_BOOLEAN)) {
+        if (filter_var(config('stripe.enable_oxxo', true), FILTER_VALIDATE_BOOLEAN)) {
             $methodTypes[] = 'oxxo';
         }
 
@@ -56,9 +55,9 @@ class PaymentController extends Controller
             'payment_method_types' => $methodTypes,
         ];
 
-        if (filter_var(env('STRIPE_ENABLE_BANK_TRANSFER', false), FILTER_VALIDATE_BOOLEAN)) {
+        if (filter_var(config('stripe.enable_bank_transfer', false), FILTER_VALIDATE_BOOLEAN)) {
             $sessionOptions['payment_method_types'][] = 'customer_balance';
-            $bankType = env('STRIPE_BANK_TRANSFER_TYPE', 'mx_bank_transfer');
+            $bankType = config('stripe.bank_transfer_type', 'mx_bank_transfer');
             $sessionOptions['payment_method_options'] = [
                 'customer_balance' => [
                     'funding_type' => 'bank_transfer',
