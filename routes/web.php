@@ -56,6 +56,10 @@ Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
 
+Route::get('/favoritos', function () {
+    return Inertia::render('Favoritos');
+})->name('favoritos');
+
 // (El flujo de Stripe usa /pago-exitoso y /pago-cancelado bajo auth)
 
 // Rutas de Administración protegidas por el middleware 'admin'
