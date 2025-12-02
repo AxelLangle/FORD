@@ -1,3 +1,56 @@
+## Pasarela de pagos (Stripe Checkout)
+
+- Moneda: MXN (forzada en `PaymentController`).
+- Métodos permitidos en Checkout:
+	- Tarjeta (incluye Apple Pay y Google Pay cuando aplican)
+	- OXXO (habilitado por defecto vía ENV)
+	- Transferencia bancaria (SPEI) opcional vía ENV
+
+### Configuración requerida en Stripe
+- Tarjeta: habilitada por defecto.
+- Apple Pay:
+	- Activa Apple Pay en Dashboard: Settings → Payments → Payment methods → Apple Pay.
+	- Verifica tu dominio si es necesario (Stripe te pedirá servir `/.well-known/apple-developer-merchantid-domain-association` en HTTPS).
+	- Prueba desde Safari/iOS/macOS con Wallet configurado. No aparece en Windows/Chrome.
+- Google Pay:
+	- Se muestra automáticamente si `card` está activo y el navegador lo soporta.
+- OXXO:
+	- Actívalo en Dashboard: Settings → Payments → Payment methods → OXXO.
+	- Requiere moneda MXN.
+- Transferencia bancaria (SPEI México):
+	- Debe estar disponible para tu cuenta/país. Actívate Bank Transfers/Customer Balance en Dashboard o solicita acceso a Stripe Support.
+	- Una vez activo, usa las banderas ENV abajo.
+
+### Variables de entorno
+En `.env` (ejemplo en `.env.example`):
+
+```
+# Claves de Stripe
+STRIPE_KEY=pk_test_xxx
+STRIPE_SECRET=sk_test_xxx
+
+# Métodos de pago
+STRIPE_ENABLE_OXXO=true
+STRIPE_ENABLE_BANK_TRANSFER=false
+STRIPE_BANK_TRANSFER_TYPE=mx_bank_transfer
+```
+
+Tras cambios en `.env`:
+
+```
+php artisan config:clear
+php artisan cache:clear
+```
+
+### Flujo de pago
+- En `/carrito`, pulsa “Proceder al pago” → redirige a Stripe Checkout con el total.
+- En Checkout, el usuario elige método (Tarjeta/Apple Pay/Google Pay/OXXO/Transferencia bancaria si está habilitado).
+- Éxito/cancelación redirigen a `/pago-exitoso` y `/pago-cancelado`.
+
+### Notas y recomendaciones
+- OXXO y Transferencias son pagos diferidos: prepara webhooks (`payment_intent.succeeded`, etc.) para marcar pedidos como pagados.
+- Para probar Apple Pay, utiliza Safari/iPhone con HTTPS en un dominio público.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

@@ -10,12 +10,23 @@ type Order = {
     status: string;
 };
 
-export default function RecentOrdersTable({ orders }: { orders: Order[] }) {
+interface RecentOrdersTableProps {
+    orders: Order[];
+    onNewProduct?: () => void;
+}
+
+export default function RecentOrdersTable({ orders, onNewProduct }: RecentOrdersTableProps) {
     return (
         <div className="bg-white rounded-lg shadow-sm p-4">
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold">Pedidos Recientes</h2>
-                <button className="bg-blue-700 text-white px-4 py-2 rounded">+ Nuevo Producto</button>
+                <button
+                    type="button"
+                    onClick={onNewProduct}
+                    className="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors"
+                >
+                    + Nuevo Producto
+                </button>
             </div>
 
             <div className="overflow-x-auto">

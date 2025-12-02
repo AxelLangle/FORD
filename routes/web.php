@@ -3,21 +3,51 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
+use App\Http\Controllers\Admin\ProductController; // 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\StripeWebhookController;
 
 Route::get('/', function () {
+    $user = Auth::user();
+
+    if ($user && ($user->rol ?? null) === 'admin') {
+        // Si es admin autenticado, mostrar directamente el panel admin
+        return Inertia::render('Admin/Home_Admin', [
+            'auth' => [
+                'user' => $user,
+            ],
+        ]);
+    }
+
+    // Página pública (welcome) para invitados y usuarios no-admin
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
+        // Pasar cualquier flash de error (p.ej. desde middleware admin)
+        'error' => session('error'),
     ]);
 });
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/pago-exitoso', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/pago-cancelado', [PaymentController::class, 'cancel'])->name('payment.cancel');
+    // Checkout (Stripe Checkout hosted)
+    Route::get('/checkout', [PaymentController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout.post');
+});
+// Webhook de Stripe (no requiere auth; Stripe firma las peticiones)
+Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
 
 // Rutas de categorías (ej: /categoria/todos)
 Route::get('/categoria/{category}', [CategoryController::class, 'show'])->name('categoria.show');
@@ -26,14 +56,31 @@ Route::get('/carrito', function () {
     return Inertia::render('Carrito');
 })->name('cart');
 
-Route::get('/checkout', function () {
-    return Inertia::render('Checkout');
-})->name('checkout');
+// Favoritos (lista de wishlist) protegido por auth
+Route::middleware('auth')->group(function () {
+    Route::get('/favoritos', function () {
+        return Inertia::render('Favoritos');
+    })->name('favoritos');
+});
 
-// Página del panel de administrador
-Route::get('/admin', function () {
-    return Inertia::render('Admin/Home_Admin');
-})->middleware(['auth'])->name('admin.home');
+// (El flujo de Stripe usa /pago-exitoso y /pago-cancelado bajo auth)
+
+// Rutas de Administración protegidas por el middleware 'admin'
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        $categories = Category::all(['categoria_id','nombre']);
+        return Inertia::render('Admin/Home_Admin', [
+            'auth' => [
+                'user' => Auth::user(),
+            ],
+            'categories' => $categories,
+        ]);
+    })->name('home');
+
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

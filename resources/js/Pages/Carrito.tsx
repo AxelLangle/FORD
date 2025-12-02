@@ -2,12 +2,22 @@ import { ArrowLeft, Trash2, Plus, Minus } from 'lucide-react';
 import { Link, Head } from '@inertiajs/react';
 import BaseLayout from '@/Layouts/BaseLayout';
 import { useCart } from '@/Contexts/CartContext';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Cart() {
   const { items, removeFromCart, updateQuantity, total, clearCart } = useCart();
   const [discountCode, setDiscountCode] = useState('');
   const [discountApplied, setDiscountApplied] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    // Preparar formulario oculto para POST /checkout con CSRF
+    const csrf = document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null;
+    if (formRef.current && csrf) {
+      const tokenInput = formRef.current.querySelector('input[name="_token"]') as HTMLInputElement | null;
+      if (tokenInput) tokenInput.value = csrf.content;
+    }
+  }, []);
 
   const handleApplyDiscount = () => {
     // Lógica de descuento (ejemplo simple)
@@ -25,6 +35,7 @@ export default function Cart() {
   // Calcular descuento (ejemplo: 10% si hay código)
   const discountAmount = discountApplied ? total * 0.1 : 0;
   const finalTotal = total - discountAmount;
+  // La elección del método de pago ocurrirá dentro de Stripe Checkout
 
   return (
     <BaseLayout>
@@ -100,7 +111,7 @@ export default function Cart() {
                           </div>
 
                           {/* Product Info */}
-                          <div className="flex-1">
+                          <div className="flex-1 pr-12">
                             <h3 className="text-lg font-bold text-[#060357] mb-1 line-clamp-2">
                               {item.name}
                             </h3>
@@ -206,7 +217,9 @@ export default function Cart() {
                     </div>
                   </div>
 
-                  {/* Discount Code Input */}
+                  {/* Método de pago: se elige en Stripe Checkout */}
+
+                  {/* Discount Code */} 
                   <div className="mb-6">
                     <div className="flex gap-2">
                       <input
@@ -234,12 +247,13 @@ export default function Cart() {
                   </div>
 
                   {/* Checkout Button */}
-                  <Link
-                    href="/checkout"
-                    className="w-full h-10 bg-[#060357] hover:bg-[#0a0449] transition-colors rounded-lg text-white font-bold flex items-center justify-center"
-                  >
-                    Proceder al pago
-                  </Link>
+                  <form ref={formRef} method="POST" action="/checkout" className="contents">
+                    <input type="hidden" name="_token" value="" />
+                    <input type="hidden" name="items" value={JSON.stringify(items.map(i => ({ id: i.id, quantity: i.quantity, price: i.price })))} />
+                    <button type="submit" className="w-full h-10 bg-[#060357] hover:bg-[#0a0449] transition-colors rounded-lg text-white font-bold flex items-center justify-center">
+                      Proceder al pago
+                    </button>
+                  </form>
 
                   {/* Continue Shopping */}
                   <Link

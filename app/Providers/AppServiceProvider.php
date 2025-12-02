@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Vite::prefetch(concurrency: 3);
+        // Configurar la API key de Stripe una vez, desde configuración
+        $secret = config('stripe.secret');
+        if ($secret) {
+            \Stripe\Stripe::setApiKey($secret);
+        }
     }
 }
