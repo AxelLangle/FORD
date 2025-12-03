@@ -173,6 +173,7 @@ export default function RecentOrdersTable({ orders, onNewProduct, isOrderPage = 
                     <span>Mostrando 1 a 10 de {orders.length} pedidos</span>
                     <div>
                         <button className="px-3 py-1 border rounded-l-md hover:bg-gray-100 disabled:opacity-50" disabled>Anterior</button>
+                        <button className="px-3 py-1 border rounded-r-md hover:bg-gray-100 ml-[-1px]">Siguiente</button>
                     </div>
                  </div>
             )}
